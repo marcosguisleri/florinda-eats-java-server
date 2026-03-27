@@ -4,12 +4,12 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.ConcurrentSkipListMap;
 
-public class Database {
+public class InMemoryDatabase implements Database {
 
     Map<Long, ItemCardapio> itensPorId = new ConcurrentSkipListMap<>();
     private final Map<ItemCardapio, BigDecimal> auditoriaPrecos = new IdentityHashMap<>();
 
-    public Database() {
+    public InMemoryDatabase() {
 
 //        var refrescoDoChaves = new ItemCardapio(1L, "Refresco do Chaves",
 //                "Suco de limão que parece de tamarindo e tem gosto de groselha.",
@@ -43,21 +43,26 @@ public class Database {
 
     }
 
+    @Override
     public List<ItemCardapio> listaItensCardapio() {
         return new ArrayList<>(itensPorId.values());
     }
 
+    @Override
     public Optional<ItemCardapio> findItemCardapioById(Long id) {
         return Optional.ofNullable(itensPorId.get(id));
     }
 
+    @Override
     public boolean removerItemCardapio(long id) {
         return itensPorId.remove(id) != null;
     }
 
-    public void alterarPreco(Long id, BigDecimal novoPreco) {
+    @Override
+    public boolean alterarPreco(Long id, BigDecimal novoPreco) {
         itensPorId.computeIfPresent(id, (key, item) ->
                 new ItemCardapio(key, item.nome(), item.descricao(), item.categoria(), novoPreco, item.precoPromocional()));
+        return true;
     }
 
     public void rastroAuditoriaPrecos() {
@@ -67,7 +72,13 @@ public class Database {
         System.out.println();
     }
 
+    @Override
     public void adicionaItemCardapio(ItemCardapio item) {
         itensPorId.put(item.id(), item);
+    }
+
+    @Override
+    public int totalItensCardapio() {
+        return itensPorId.size();
     }
 }

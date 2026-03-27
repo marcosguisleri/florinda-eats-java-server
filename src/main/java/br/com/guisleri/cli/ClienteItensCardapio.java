@@ -1,17 +1,15 @@
 package br.com.guisleri.cli;
 
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Scanner;
 
-public class ClienteViaCEP {
+public class ClienteItensCardapio {
 
     static void main() throws Exception {
 
-        URI uri = URI.create("https://viacep.com.br/ws/13609530/json/");
+        URI uri = URI.create("http://localhost:8000/itenscardapio");
 
         try (HttpClient client = HttpClient.newHttpClient()) {
             HttpRequest request = HttpRequest.newBuilder()

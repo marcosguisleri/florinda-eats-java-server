@@ -7,7 +7,7 @@ import java.io.PrintStream;
 import java.net.Socket;
 import java.util.Scanner;
 
-public class ClienteItensCardapíoComSocket {
+public class ClienteItensCardapioComSocket {
 
     void main() throws IOException {
 

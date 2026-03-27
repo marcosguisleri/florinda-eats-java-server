@@ -7,7 +7,7 @@ import java.io.ObjectOutputStream;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-public class SerializadorPix {
+public class SerializerPix {
 
     void main() throws Exception {
 
